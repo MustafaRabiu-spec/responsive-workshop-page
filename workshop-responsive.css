@@ -1,0 +1,201 @@
+/* Mobile-first responsive workshop schedule */
+:root {
+  --ink: #20332c;
+  --muted: #586a61;
+  --green: #246b4b;
+  --green-dark: #174b35;
+  --paper: #fff;
+  --page: #f4f7f4;
+  --line: #d7e1da;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --content-width: 72rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a { color: var(--green-dark); }
+
+a:focus-visible,
+.table-wrapper:focus-visible {
+  outline: 3px solid #d28a20;
+  outline-offset: 3px;
+}
+
+.site-header {
+  padding: var(--space-2);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-brand {
+  display: inline-block;
+  margin-bottom: var(--space-1);
+  color: var(--green-dark);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-header nav a {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: .2rem 0;
+  text-decoration: none;
+}
+
+.page-container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--space-2);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-2);
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.banner-image {
+  width: 100%;
+  border-radius: .9rem;
+  object-fit: cover;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--green);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 var(--space-1);
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  line-height: 1.12;
+}
+
+h2 { margin: 0 0 var(--space-1); }
+
+.hero-copy p:last-child,
+.section-intro,
+.table-hint { color: var(--muted); }
+
+.schedule-section {
+  padding: var(--space-2);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+}
+
+.section-intro { margin-bottom: var(--space-2); }
+
+.table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+caption {
+  padding: var(--space-2);
+  color: var(--muted);
+  text-align: left;
+  font-weight: 600;
+}
+
+th, td {
+  padding: .8rem;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: #eaf3ed;
+  color: var(--green-dark);
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) { background: #f8faf8; }
+
+td:first-child, td:nth-child(3) { white-space: nowrap; }
+
+.table-hint {
+  margin: var(--space-1) 0 0;
+  font-size: .9rem;
+}
+
+.site-footer {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-2);
+  background: var(--green-dark);
+  color: white;
+  text-align: center;
+}
+
+.site-footer p { margin: 0; }
+
+/*
+  Content-driven breakpoint: below 700px the banner and heading stack and
+  take up substantial vertical space. At 700px there is room to place them
+  side by side. The table keeps its own scroll area if all four columns do
+  not fit; the page itself should not scroll horizontally.
+*/
+@media (min-width: 700px) {
+  .site-header {
+    padding-inline: max(var(--space-2), calc((100% - var(--content-width)) / 2));
+  }
+
+  .site-brand { margin: 0 var(--space-4) 0 0; }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(16rem, .9fr);
+    gap: var(--space-4);
+  }
+
+  .banner-image {
+    height: 100%;
+    max-height: 20rem;
+    object-fit: cover;
+  }
+
+  .schedule-section { padding: var(--space-3); }
+}
+
+/* On wide screens, use the available width without an internal table scrollbar. */
+@media (min-width: 1100px) {
+  .page-container { padding: var(--space-4) var(--space-3); }
+  .table-wrapper { overflow-x: visible; }
+  table { min-width: 0; }
+}

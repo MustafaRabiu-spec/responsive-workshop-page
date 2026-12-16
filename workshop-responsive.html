@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community Workshop Schedule</title>
+  <link rel="stylesheet" href="workshop-responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="#">Community Workshops</a>
+    <nav aria-label="Main navigation">
+      <a href="#schedule">Schedule</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="hero" id="about" aria-labelledby="page-title">
+      <img class="banner-image" src="workshop-banner.svg" alt="People learning together around a workshop table">
+      <div class="hero-copy">
+        <p class="eyebrow">Learn together</p>
+        <h1 id="page-title">Upcoming workshop schedule</h1>
+        <p>Find your session, check the room, and meet your facilitator.</p>
+      </div>
+    </section>
+
+    <section class="schedule-section" id="schedule" aria-labelledby="schedule-title">
+      <h2 id="schedule-title">Session timetable</h2>
+      <p class="section-intro">All listed sessions include the time, topic, room and facilitator.</p>
+      <div class="table-wrapper" role="region" aria-label="Workshop schedule table" tabindex="0">
+        <table>
+          <caption>Upcoming community workshop sessions</caption>
+          <thead>
+            <tr><th scope="col">Time</th><th scope="col">Topic</th><th scope="col">Room</th><th scope="col">Facilitator</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>09:00–10:00</td><td>Getting started with design</td><td>Studio 1</td><td>Alex Morgan</td></tr>
+            <tr><td>10:30–11:30</td><td>Building a simple website</td><td>Lab 2</td><td>Jordan Lee</td></tr>
+            <tr><td>12:00–13:00</td><td>Presenting your ideas</td><td>Room 4</td><td>Sam Taylor</td></tr>
+            <tr><td>14:00–15:00</td><td>Creative problem solving</td><td>Studio 2</td><td>Casey Brown</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">On a narrow screen, scroll within the timetable area to see every column.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Community Workshops · Learn something useful together.</p>
+  </footer>
+</body>
+</html>
